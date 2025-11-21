@@ -5,6 +5,105 @@ const { uploadAudio } = require('../utils/cloudinary');
 const { generateMCQs } = require('../utils/quizGeneration');
 const fs = require('fs');
 
+// Generate mock quiz for testing without FFmpeg/API dependencies
+async function generateMockQuiz(req, res) {
+    try {
+        const { videoId } = req.body;
+        
+        console.log(`📝 Generating mock quiz for video: ${videoId}`);
+        console.log('⚠️  Using mock quiz data. For real quizzes, you need:');
+        console.log('   - FFmpeg installed');
+        console.log('   - AssemblyAI API key for transcription');
+        console.log('   - Gemini API key for quiz generation');
+        
+        // Video ID to topic mapping for better mock quizzes
+        const topicMapping = {
+            'W6NZfCO5SIk': 'JavaScript',
+            '_uQrJ0TkZlc': 'Python',
+            'G3e-cpL7ofc': 'HTML & CSS',
+            'bMknfKXIFA8': 'React',
+            'Oe421EPjeBE': 'Node.js',
+            'eIrMbAQSU34': 'Java',
+            'HXV3zeQKqGY': 'SQL',
+            'RGOj5yH7evk': 'Git & GitHub'
+        };
+        
+        const topic = topicMapping[videoId] || 'Programming';
+        
+        const mockMCQs = [
+            {
+                question: `What is ${topic} primarily used for?`,
+                options: {
+                    a: "Database Management",
+                    b: "Software Development and Programming",
+                    c: "Hardware Design",
+                    d: "Network Configuration"
+                },
+                answer: "b",
+                explanation: `${topic} is a powerful tool/language used in software development and programming.`
+            },
+            {
+                question: `Which of the following is a key feature of ${topic}?`,
+                options: {
+                    a: "Easy to learn and use",
+                    b: "Widely used in industry",
+                    c: "Strong community support",
+                    d: "All of the above"
+                },
+                answer: "d",
+                explanation: `${topic} is known for being accessible, widely adopted, and having excellent community support.`
+            },
+            {
+                question: `What is the best way to learn ${topic}?`,
+                options: {
+                    a: "Practice with real projects",
+                    b: "Watch tutorial videos",
+                    c: "Read documentation",
+                    d: "All of the above"
+                },
+                answer: "d",
+                explanation: "The best approach combines hands-on practice, video tutorials, and reading documentation."
+            },
+            {
+                question: `How important is ${topic} in modern development?`,
+                options: {
+                    a: "Not very important",
+                    b: "Somewhat important",
+                    c: "Very important",
+                    d: "Essential skill"
+                },
+                answer: "d",
+                explanation: `${topic} is considered an essential skill in today's software development landscape.`
+            },
+            {
+                question: `What resources are best for mastering ${topic}?`,
+                options: {
+                    a: "Online courses and tutorials",
+                    b: "Official documentation",
+                    c: "Community forums and Stack Overflow",
+                    d: "All of the above"
+                },
+                answer: "d",
+                explanation: "A combination of various learning resources provides the most comprehensive learning experience."
+            }
+        ];
+        
+        res.json({ 
+            success: true,
+            mcqs: mockMCQs,
+            isMockData: true,
+            message: `Mock quiz generated for ${topic}. Set up APIs for real quiz generation.`
+        });
+        
+    } catch (error) {
+        console.error('Error generating mock quiz:', error);
+        res.status(500).json({ 
+            success: false,
+            error: error.message || 'Failed to generate quiz'
+        });
+    }
+}
+
 async function downloadAndProcess(req, res) {
     let audioPath = null;
     try {
@@ -78,4 +177,4 @@ async function downloadAndProcess(req, res) {
     }
 }
 
-module.exports = { downloadAndProcess };
+module.exports = { downloadAndProcess, generateMockQuiz };

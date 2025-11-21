@@ -7,35 +7,48 @@ module.exports.registerUser = async (req, res, next) => {
 
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
-        return res.status(400).json({ errors: errors.array() });
+        return res.status(400).json({ 
+            success: false,
+            error: errors.array()[0].msg,
+            errors: errors.array() 
+        });
     }
 
     const { fullname, email, password } = req.body;
 
-    const isUserAlready = await userModel.findOne({ email });
+    try {
+        const isUserAlready = await userModel.findOne({ email });
 
-    if (isUserAlready) {
-        return res.status(400).json({ message: 'User already exist' });
+        if (isUserAlready) {
+            return res.status(400).json({ 
+                success: false,
+                error: 'User already exists with this email' 
+            });
+        }
+
+        const hashedPassword = await userModel.hashPassword(password);
+
+        const user = await userService.createUser({
+            firstname: fullname.firstname,
+            lastname: fullname.lastname,
+            email,
+            password: hashedPassword
+        });
+
+        const token = user.generateAuthToken();
+
+        res.status(201).json({
+            success: true,
+            token, 
+            user
+        });
+    } catch (error) {
+        console.error('Registration error:', error);
+        res.status(500).json({
+            success: false,
+            error: 'Registration failed. Please try again.'
+        });
     }
-
-    const hashedPassword = await userModel.hashPassword(password);
-
-    const user = await userService.createUser({
-        firstname: fullname.firstname,
-        lastname: fullname.lastname,
-        email,
-        password: hashedPassword
-    });
-
-    const token = user.generateAuthToken();
-
-    res.status(201).json(
-        {
-           success: true,
-           token, 
-           user
-         }
-    );
 
 }
 

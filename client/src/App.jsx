@@ -13,9 +13,12 @@ import LearningPage from "./pages/LearningPage";
 import PlaylistVideos from "./pages/PlaylistVideos";
 import PDFQuiz from "./pages/PDFQuiz";
 import Quiz from "./pages/Quiz";
+import { useTheme } from "./context/theme.context";
 
 const SidebarLink = ({ to, children }) => {
     const location = useLocation();
+    const { theme } = useTheme();
+    const darkMode = theme === 'dark';
     const isActive = location.pathname === to;
 
     return (
@@ -24,7 +27,7 @@ const SidebarLink = ({ to, children }) => {
             className={`flex items-center px-6 py-3 transition-all duration-200 font-medium ${
                 isActive
                     ? "bg-[#4285F4]/10 text-[#4285F4] border-r-4 border-[#4285F4]"
-                    : "text-[#2D3748] hover:bg-[#4285F4]/10 hover:text-[#4285F4] hover:translate-x-1"
+                    : `${darkMode ? 'text-gray-300 hover:text-[#4285F4]' : 'text-[#2D3748]'} hover:bg-[#4285F4]/10 hover:translate-x-1`
             }`}
         >
             {children}
@@ -34,6 +37,8 @@ const SidebarLink = ({ to, children }) => {
 
 const App = () => {
     const location = useLocation();
+    const { theme } = useTheme();
+    const darkMode = theme === 'dark';
     const isAuthPage = ["/login", "/register"].includes(location.pathname);
 
     if (isAuthPage) {
@@ -46,8 +51,8 @@ const App = () => {
     }
 
     return (
-        <div className="min-h-screen bg-[#F8F9FA] flex">
-            <div className="w-64 fixed h-full bg-white shadow-xl border-r border-gray-100">
+        <div className={`min-h-screen ${darkMode ? 'bg-gray-900' : 'bg-[#F8F9FA]'} flex transition-colors duration-300`}>
+            <div className={`w-64 fixed h-full ${darkMode ? 'bg-gray-800 border-gray-700' : 'bg-white border-gray-100'} shadow-xl border-r transition-colors duration-300`}>
                 <div className="p-6">
                     <Link to="/dashboard" className="block">
                         <h1 className="text-2xl font-extrabold text-[#4285F4] tracking-tight hover:text-[#3367D6] transition-colors">
@@ -136,8 +141,7 @@ const App = () => {
             </div>
 
             <div className="flex-1 ml-64">
-                <Navbar />
-                <div className="pl-8 pt-16 pb-8">
+                <div className="pt-8 pb-8 pr-8">
                     <Routes>
                         <Route path="/" element={<Navigate to="/dashboard" replace />} />
                         <Route

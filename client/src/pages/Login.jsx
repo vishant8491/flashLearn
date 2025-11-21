@@ -52,7 +52,8 @@ const Login = () => {
         setError('Login failed. Please check your credentials.');
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'An error occurred during login.');
+      console.error('Login error:', err);
+      setError(err.response?.data?.error || err.response?.data?.message || 'An error occurred during login.');
     } finally {
       setLoading(false);
     }

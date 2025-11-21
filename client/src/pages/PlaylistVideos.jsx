@@ -8,8 +8,9 @@ const VideoPlayer = ({ videoId }) => {
     return (
         <div className="aspect-video w-full rounded-xl overflow-hidden shadow-lg bg-black">
             <iframe
+                key={videoId}
                 className="w-full h-full"
-                src={`https://www.youtube.com/embed/${videoId}`}
+                src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
                 title="YouTube video player"
                 frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -89,7 +90,8 @@ const PlaylistVideos = () => {
                     }
                 }
             } catch (error) {
-                setError(error.message || "Failed to load playlist videos");
+                console.error('Playlist fetch error:', error);
+                setError(error.response?.data?.error || error.message || "Failed to load playlist videos");
             } finally {
                 setLoading(false);
             }
@@ -159,7 +161,7 @@ const PlaylistVideos = () => {
                 <div className="lg:col-span-2 space-y-6">
                     {selectedVideo && (
                         <>
-                            <VideoPlayer videoId={selectedVideo.id} />
+                            <VideoPlayer key={selectedVideo.id} videoId={selectedVideo.id} />
                             <div className="bg-white rounded-xl shadow-md p-6">
                                 <div className="flex justify-between items-start mb-4">
                                     <h2 className="text-xl font-semibold text-gray-800 flex-1 mr-4">{selectedVideo.title}</h2>

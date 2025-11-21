@@ -13,10 +13,8 @@ An AI-driven platform that:
 🤖 Provides instant doubt-solving via AI chatbot  
 
 ## 👨‍💻 Team DevSquad
-- Sachin Sharma  
+- Vishant Pal
 - Vansh Tyagi  
-- Aparna Ojha  
-- Ankit Gupta  
 
 ## 🌟 Key Features
 - **AI-Powered Quiz Generation**  
@@ -141,7 +139,6 @@ An AI-driven platform that:
 
 ### 📩 Contact Us
 If you have any queries or suggestions, feel free to contact us:
-- sachinsharma11175@gmail.com
+- vishantpal62@gmail.com
 - vanshjii021@gmail.com
-- ojhaaparna0@gmail.com
-- ankitgupta23sep@gmail.com
+

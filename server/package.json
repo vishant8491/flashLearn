@@ -3,11 +3,11 @@
     "version": "1.0.0",
     "description": "",
     "main": "server.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "nodemon server.js",
-    "postinstall": "node scripts/setup-ffmpeg.js"
-  },
+    "scripts": {
+        "test": "echo \"Error: no test specified\" && exit 1",
+        "start": "nodemon server.js",
+        "postinstall": "node scripts/setup-ffmpeg.js"
+    },
     "author": "",
     "license": "ISC",
     "dependencies": {
@@ -40,5 +40,8 @@
         "youtube-dl-exec": "^3.0.19",
         "ytdl-core": "^4.11.5"
     },
-    "keywords": []
+    "keywords": [],
+    "devDependencies": {
+        "mongodb-memory-server": "^10.3.0"
+    }
 }

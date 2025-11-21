@@ -3,12 +3,28 @@ const { searchPlaylists } = require("../config/youtube");
 async function search(req, res) {
   try {
     const { query } = req.query;
-    if (!query) return res.status(400).json({ error: "Keyword is required." });
+    
+    if (!query || query.trim() === '') {
+      return res.status(400).json({ 
+        success: false,
+        error: "Search query is required." 
+      });
+    }
 
+    console.log('Searching for playlists:', query);
     const playlists = await searchPlaylists(query);
-    res.json({ playlists });
+    
+    console.log('Found playlists:', playlists.length);
+    res.json({ 
+      success: true,
+      playlists 
+    });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error('Search error:', error.message);
+    res.status(500).json({ 
+      success: false,
+      error: error.message || 'Failed to search playlists. Please try again later.' 
+    });
   }
 }
 
